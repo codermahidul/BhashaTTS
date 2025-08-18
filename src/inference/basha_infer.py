@@ -1,13 +1,12 @@
 import os
 from TTS.api import TTS
 
-tts = TTS(model_name="tts_models/en/ljspeech/tacotron2-DDC", progress_bar=True, gpu=False)
 
-text = "I am talking in Bengali."
-output_path = os.path.join(os.getcwd(), "examples", "output.wav")  # Absolute path
+# Bengali male voice model
+tts = TTS(model_name="tts_models/bn/bengali/vits-male", progress_bar=True, gpu=False)
 
-# Make sure the directory exists
-os.makedirs(os.path.dirname(output_path), exist_ok=True)
+# Save output to examples folder
+output_path = "examples/bengali.wav"
+tts.tts_to_file(text="আমি বাংলায় কথা বলি।", file_path=output_path)
 
-tts.tts_to_file(text=text, file_path=output_path)
 print(f"Audio generated at: {output_path}")
